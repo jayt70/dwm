@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drew McWilliams | Musician</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1a1a2e;
+      --accent: #c8a96e;
+      --light: #f7f5f0;
+      --mid: #e8e4dc;
+      --text: #2d2d2d;
+      --muted: #6b6b6b;
+      --white: #ffffff;
+      --radius: 8px;
+      --max-w: 1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: linear-gradient(160deg, var(--white) 0%, var(--light) 60%, var(--mid) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1.05;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      border: 2px solid var(--primary);
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); color: var(--white); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+    }
+
+    /* SECTION BASE */
+    section { padding: 5rem 2rem; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    /* ABOUT */
+    .about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--mid) 0%, var(--light) 100%);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    .about-image-placeholder svg {
+      width: 64px; height: 64px;
+      opacity: 0.35;
+    }
+
+    .about-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--mid);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* MUSIC / SHOWS */
+    .music { background: var(--light); }
+
+    .shows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .show-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 1px solid var(--mid);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .show-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+
+    .show-date {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .show-venue {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .show-location {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .show-tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: var(--mid);
+      border-radius: 100px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* SOUND / STYLE */
+    .sound { background: var(--primary); color: var(--white); }
+    .sound .section-title { color: var(--white); }
+    .sound .section-label { color: var(--accent); }
+    .sound .divider { background: var(--accent); }
+
+    .sound-intro {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    .genre-tags {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .genre-tag {
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(200,169,110,0.4);
+      border-radius: 100px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.75);
+      transition: all 0.2s;
+    }
+
+    .genre-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* BOOKING / CONTACT */
+    .contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--primary);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--accent); }
+
+    .contact-link-icon {
+      width: 36px; height: 36px;
+      background: var(--light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* FORM */
+    form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--mid);
+      border-radius: var(--radius);
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--light);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      background: var(--white);
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 1.25rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-stats { gap: 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Drew McWilliams</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#shows">Shows</a></li>
+      <li><a href="#sound">Sound</a></li>
+      <li><a href="#contact">Book</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Singer &bull; Songwriter &bull; Performer</p>
+    <h1>Drew<br>McWilliams</h1>
+    <p class="hero-tagline">Honest music with heart — live performances that feel like home.</p>
+    <div class="btn-group">
+      <a href="#shows" class="btn btn-primary">Upcoming Shows</a>
+      <a href="#contact" class="btn btn-outline">Book Drew</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap">
+          <div class="about-image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Photo coming soon</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="section-label">About</p>
+          <h2 class="section-title">Music made for the moment.</h2>
+          <div class="divider"></div>
+          <p>Drew McWilliams is a local singer-songwriter whose performances blend warmth, storytelling, and raw authenticity. Whether playing an intimate acoustic set or a full-band night, Drew brings the kind of presence that turns a room of strangers into a crowd of fans.</p>
+          <p>Rooted in the local music scene, Drew has built a loyal following through consistency, craft, and a genuine connection with every audience. No two shows are the same.</p>
+          <div class="about-stats">
+            <div>
+              <span class="stat-number">200+</span>
+              <span class="stat-label">Live Shows</span>
+            </div>
+            <div>
+              <span class="stat-number">10+</span>
+              <span class="stat-label">Years Playing</span>
+            </div>
+            <div>
+              <span class="stat-number">Local</span>
+              <span class="stat-label">Roots</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWS -->
+  <section class="music" id="shows">
+    <div class="container">
+      <p class="section-label">Live</p>
+      <h2 class="section-title">Upcoming Shows</h2>
+      <div class="divider"></div>
+      <div class="shows-grid">
+        <div class="show-card">
+          <p class="show-date">Friday, June 6, 2026 &mdash; 8:00 PM</p>
+          <h3 class="show-venue">The Blue Moon Tavern</h3>
+          <p class="show-location">Downtown &bull; All Ages</p>
+          <span class="show-tag">Acoustic</span>
+        </div>
+        <div class="show-card">
+          <p class="show-date">Saturday, June 21, 2026 &mdash; 7:30 PM</p>
+          <h3 class="show-venue">Riverside Summer Festival</h3>
+          <p class="show-location">Riverfront Park &bull; Outdoor Stage</p>
+          <span class="show-tag">Full Band</span>
+        </div>
+        <div class="show-card">
+          <p class="show-date">Saturday, July 12, 2026 &mdash; 9:00 PM</p>
+          <h3 class="show-venue">Cork &amp; Canvas</h3>
+          <p class="show-location">Midtown &bull; 21+</p>
+          <span class="show-tag">Acoustic</span>
+        </div>
+      </div>
+      <p style="margin-top:2rem; font-family:'Arial',sans-serif; font-size:0.85rem; color:var(--muted);">
+        More dates to be announced &mdash; check back or <a href="#contact" style="color:var(--accent);">get in touch</a> for private bookings.
+      </p>
+    </div>
+  </section>
+
+  <!-- SOUND -->
+  <section class="sound" id="sound">
+    <div class="container">
+      <p class="section-label">The Sound</p>
+      <h2 class="section-title">Influences &amp; Style</h2>
+      <div class="divider"></div>
+      <p class="sound-intro">Drew's music draws from a wide well — folk storytelling, Americana grit, and a touch of rock &amp; roll. Expect songs that feel lived-in and real, delivered with a voice that doesn't try to be anything it's not.</p>
+      <div class="genre-tags">
+        <span class="genre-tag">Folk</span>
+        <span class="genre-tag">Americana</span>
+        <span class="genre-tag">Singer-Songwriter</span>
+        <span class="genre-tag">Acoustic Rock</span>
+        <span class="genre-tag">Country</span>
+        <span class="genre-tag">Blues</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / BOOKING -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-label">Booking</p>
+          <h2 class="section-title">Let's make it happen.</h2>
+          <div class="divider"></div>
+          <p>Available for private events, weddings, corporate functions, festivals, and venue bookings. Reach out and let's talk about what Drew can bring to your event.</p>
+          <div class="contact-links">
+            <a href="mailto:booking@drewmcwilliams.com" class="contact-link">
+              <span class="contact-link-icon">✉</span>
+              booking@drewmcwilliams.com
+            </a>
+            <a href="tel:+15550000000" class="contact-link">
+              <span class="contact-link-icon">☎</span>
+              (555) 000-0000
+            </a>
+            <a href="#" class="contact-link">
+              <span class="contact-link-icon">f</span>
+              facebook.com/drewmcwilliams
+            </a>
+          </div>
+        </div>
+        <form onsubmit="handleForm(event)">
+          <div class="form-row">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Email Address" required />
+          </div>
+          <input type="text" placeholder="Event Type (e.g. Wedding, Venue, Festival)" />
+          <textarea placeholder="Tell Drew about your event or inquiry..."></textarea>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social-row">
+      <a href="#" class="social-link" title="Facebook">f</a>
+      <a href="#" class="social-link" title="Instagram">&#9651;</a>
+      <a href="#" class="social-link" title="Spotify">&#9835;</a>
+      <a href="#" class="social-link" title="YouTube">&#9654;</a>
+    </div>
+    <p><strong>Drew McWilliams</strong> &bull; Singer &bull; Songwriter &bull; Performer</p>
+    <p style="margin-top:0.5rem;">&copy; 2026 Drew McWilliams. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function handleForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Sent!';
+      btn.style.background = '#4a7c59';
+      btn.style.borderColor = '#4a7c59';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.style.background = '';
+        btn.style.borderColor = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
